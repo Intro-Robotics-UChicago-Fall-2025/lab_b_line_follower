@@ -14,6 +14,8 @@ class LineFollower(Node):
 
         # get the ROS_DOMAIN_ID aka robot number
         ros_domain_id = os.getenv("ROS_DOMAIN_ID")
+        if (int(ros_domain_id)< 10):
+            ros_domain_id = "0" + ros_domain_id
         self.get_logger().info(f'ROS_DOMAIN_ID: {ros_domain_id}')
 
         # set up ROS / OpenCV bridge
